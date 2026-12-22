@@ -1,0 +1,122 @@
+[
+  {
+    "timestamp": "2026-12-15 00:00",
+    "temperature_c": 20.2,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 01:00",
+    "temperature_c": 20.2,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 02:00",
+    "temperature_c": 20.4,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 03:00",
+    "temperature_c": 22.3,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 04:00",
+    "temperature_c": 25.8,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 05:00",
+    "temperature_c": 28.6,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 06:00",
+    "temperature_c": 30.5,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 07:00",
+    "temperature_c": 32.0,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 08:00",
+    "temperature_c": 32.8,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 09:00",
+    "temperature_c": 33.1,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 10:00",
+    "temperature_c": 32.8,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 11:00",
+    "temperature_c": 32.2,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 12:00",
+    "temperature_c": 31.0,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 13:00",
+    "temperature_c": 29.2,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 14:00",
+    "temperature_c": 27.7,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 15:00",
+    "temperature_c": 26.9,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 16:00",
+    "temperature_c": 25.9,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 17:00",
+    "temperature_c": 25.2,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 18:00",
+    "temperature_c": 24.5,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 19:00",
+    "temperature_c": 23.8,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 20:00",
+    "temperature_c": 23.1,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 21:00",
+    "temperature_c": 22.6,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 22:00",
+    "temperature_c": 22.1,
+    "is_fallback": 0
+  },
+  {
+    "timestamp": "2026-12-15 23:00",
+    "temperature_c": 21.6,
+    "is_fallback": 0
+  }
+]
