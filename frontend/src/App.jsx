@@ -6,7 +6,8 @@ import TariffsPage from './pages/TariffsPage'
 import ModelPage from './pages/ModelPage'
 import ArchitecturePage from './pages/ArchitecturePage'
 
-const API_BASE = 'http://127.0.0.1:8000'
+const API_BASE =
+  import.meta.env.VITE_API_URL || `http://${window.location.hostname}:8000`;
 
 const PAGE_META = {
   forecast: {
