@@ -1,11 +1,11 @@
 import { AlertTriangle, IndianRupee, Layers, Zap } from 'lucide-react'
 
 const SLAB_BANDS = [
-  { start: 0, end: 7, label: 'Off-Peak ₹7.40', bg: 'rgba(52, 211, 153, 0.06)' },
+  { start: 0, end: 7, label: 'Off-Peak ₹7.40', bg: 'rgba(5, 150, 105, 0.06)' },
   { start: 7, end: 8, label: '', bg: 'transparent' },
-  { start: 8, end: 9, label: 'Peak ₹9.30', bg: 'rgba(251, 191, 36, 0.08)' },
+  { start: 8, end: 9, label: 'Peak ₹9.30', bg: 'rgba(217, 119, 6, 0.07)' },
   { start: 9, end: 18, label: 'Standard ₹8.40', bg: 'transparent' },
-  { start: 18, end: 23, label: 'Peak ₹9.30', bg: 'rgba(251, 191, 36, 0.08)' },
+  { start: 18, end: 23, label: 'Peak ₹9.30', bg: 'rgba(217, 119, 6, 0.07)' },
   { start: 23, end: 24, label: '', bg: 'transparent' },
 ]
 
@@ -42,7 +42,7 @@ export default function ForecastPage({
             <IndianRupee size={16} />
           </div>
           <div className="kpi-value">₹{Number(summary.total_est_cost_inr).toFixed(2)}</div>
-          <div className="kpi-sub">Empirical ToU slabs</div>
+          <div className="kpi-sub">24-hour tariff estimate</div>
         </div>
 
         <div className="card">
@@ -78,10 +78,10 @@ export default function ForecastPage({
                 <Layers size={18} /> 24-Hour Load Forecast &amp; ToU Slab Zones
               </h2>
               <p className="section-desc" style={{ marginBottom: '0.6rem' }}>
-                <span style={{ color: '#34d399' }}>■ Off-Peak</span> ·{' '}
-                <span style={{ color: '#38bdf8' }}>■ Standard</span> ·{' '}
-                <span style={{ color: '#d97706' }}>□ Peak ≤ {peakThresholdW} W</span> ·{' '}
-                <span style={{ color: '#fbbf24' }}>■ Flagged Peak &gt; {peakThresholdW} W</span>
+                <span style={{ color: '#059669' }}>■ Off-Peak</span> ·{' '}
+                <span style={{ color: '#0284C7' }}>■ Standard</span> ·{' '}
+                <span style={{ color: '#D97706' }}>□ Peak ≤ {peakThresholdW} W</span> ·{' '}
+                <span style={{ color: '#B45309' }}>■ Flagged Peak &gt; {peakThresholdW} W</span>
               </p>
             </div>
             <div className="slider-inline">
@@ -108,7 +108,7 @@ export default function ForecastPage({
                 height: '210px',
                 position: 'relative',
                 fontSize: '0.68rem',
-                color: '#9ca3af',
+                color: '#64748B',
                 flexShrink: 0,
               }}
             >
@@ -133,7 +133,7 @@ export default function ForecastPage({
                 style={{
                   position: 'relative',
                   height: '210px',
-                  borderBottom: '1px solid #374151',
+                  borderBottom: '1px solid #CBD5E1',
                   display: 'flex',
                   alignItems: 'flex-end',
                   gap: '3px',
@@ -178,7 +178,7 @@ export default function ForecastPage({
                       left: 0,
                       right: 0,
                       bottom: `${(tick / yMaxW) * 100}%`,
-                      borderTop: '1px solid rgba(156, 163, 175, 0.12)',
+                      borderTop: '1px solid #E2E8F0',
                       pointerEvents: 'none',
                       zIndex: 1,
                     }}
@@ -192,7 +192,7 @@ export default function ForecastPage({
                     left: 0,
                     right: 0,
                     bottom: `${Math.min(100, thresholdPct)}%`,
-                    borderTop: '2px dashed #fbbf24',
+                    borderTop: '2px dashed #D97706',
                     pointerEvents: 'none',
                     zIndex: 3,
                   }}
@@ -202,9 +202,9 @@ export default function ForecastPage({
                       position: 'absolute',
                       right: '4px',
                       top: '-18px',
-                      background: '#111827',
-                      color: '#fbbf24',
-                      border: '1px solid rgba(251, 191, 36, 0.45)',
+                      background: '#FFFFFF',
+                      color: '#B45309',
+                      border: '1px solid #FDE68A',
                       borderRadius: '999px',
                       padding: '1px 6px',
                       fontSize: '0.65rem',
@@ -223,15 +223,15 @@ export default function ForecastPage({
                   const isOffPeak = slabLower.includes('off')
                   const isPeakSlab = slabLower.includes('peak') && !isOffPeak
 
-                  let bg = 'linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)'
+                  let bg = '#0284C7'
                   let border = 'none'
                   if (isOffPeak) {
-                    bg = 'linear-gradient(180deg, #34d399 0%, #059669 100%)'
+                    bg = '#059669'
                   } else if (f.isAlert) {
-                    bg = 'linear-gradient(180deg, #fbbf24 0%, #d97706 100%)'
+                    bg = '#D97706'
                   } else if (isPeakSlab) {
-                    bg = 'rgba(251, 191, 36, 0.25)'
-                    border = '1px solid rgba(251, 191, 36, 0.7)'
+                    bg = '#FEF3C7'
+                    border = '1px solid #D97706'
                   }
 
                   const hr = f.forecast_hour.slice(11, 13)

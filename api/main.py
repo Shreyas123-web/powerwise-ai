@@ -1,11 +1,19 @@
 import json
 import sqlite3
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+
+from api.auth import (
+    init_auth_db,
+    login_user,
+    logout_token,
+    register_user,
+    require_user,
+)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = BASE_DIR / "data" / "powerwise.db"
@@ -16,9 +24,14 @@ MODEL_PATH = MODELS_DIR / "xgboost_load.json"
 
 app = FastAPI(title="PowerWise AI API", version="1.0.0")
 
+
+@app.on_event("startup")
+def on_startup():
+    init_auth_db()
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"^http://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|172\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+):(5173|4173)$",
+    allow_origin_regex=r"^http://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|172\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+):(5173|5174|4173)$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -56,8 +69,45 @@ def health():
     }
 
 
+class AuthRequest(BaseModel):
+    username: str
+    password: str
+
+
+@app.post("/api/auth/register")
+def auth_register(req: AuthRequest):
+    return register_user(req.username, req.password)
+
+
+@app.post("/api/auth/login")
+def auth_login(req: AuthRequest):
+    return login_user(req.username, req.password)
+
+
+@app.post("/api/auth/logout")
+def auth_logout(authorization: Optional[str] = Header(default=None)):
+    logout_token(authorization)
+    return {"status": "ok"}
+
+
+@app.get("/api/auth/me")
+def auth_me(user: dict = Depends(require_user)):
+    return user
+
+
+@app.get("/api/model-accuracy")
+def model_accuracy(_user: dict = Depends(require_user)):
+    eval_path = Path(__file__).resolve().parent.parent / "deploy" / "eval_summary.json"
+    if not eval_path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="deploy/eval_summary.json not found. Run deploy/export_eval_summary.py first.",
+        )
+    return json.loads(eval_path.read_text(encoding="utf-8"))
+
+
 @app.get("/api/dashboard")
-def dashboard():
+def dashboard(_user: dict = Depends(require_user)):
     metrics = get_metrics()
     forecasts = []
     tariffs = []
@@ -107,9 +157,27 @@ def dashboard():
         ).fetchall()
         sub_metering = [dict(r) for r in sub_rows]
 
+        daily_rows = conn.execute(
+            """
+            SELECT SUBSTR(p.timestamp, 1, 10) AS day_date, a.name AS appliance_name, SUM(p.energy_kwh) AS day_kwh
+            FROM POWER_LOG p
+            JOIN APPLIANCE a ON p.appliance_id = a.appliance_id
+            GROUP BY day_date, a.name
+            ORDER BY day_date ASC
+            """
+        ).fetchall()
+        daily_map = {}
+        for r in daily_rows:
+            d = r["day_date"]
+            if d not in daily_map:
+                daily_map[d] = {"date": d, "label": d[5:], "values": {}}
+            daily_map[d]["values"][r["appliance_name"]] = round(float(r["day_kwh"]), 3)
+        daily_by_category = list(daily_map.values())[-7:]
+
         conn.close()
     else:
         sub_metering = []
+        daily_by_category = []
 
     total_predicted_kwh = round(sum(f["predicted_kwh"] for f in forecasts), 2)
     total_est_cost = round(sum(f["estimated_cost_inr"] for f in forecasts), 2)
@@ -133,6 +201,7 @@ def dashboard():
         "metrics": metrics,
         "datasets": datasets,
         "sub_metering": sub_metering,
+        "daily_by_category": daily_by_category,
         "sanctioned_load_kw": 7.45,
         "weather_is_fallback": True,
         "summary": {
@@ -176,7 +245,7 @@ def dashboard():
 
 
 @app.post("/api/simulate")
-def simulate(req: SimulationRequest):
+def simulate(req: SimulationRequest, _user: dict = Depends(require_user)):
     temp_factor = 1.0 + max(0.0, req.temp_c - 24.0) * 0.035
     appliance_factor = 1.0 + (len(req.selected_appliances) * 0.08) if req.selected_appliances else 1.0
     ac_load = req.ac_hours * 1.45

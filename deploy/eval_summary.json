@@ -1,0 +1,323 @@
+{
+  "granularity": "hourly",
+  "rmse_kwh": 0.5968,
+  "mae_kwh": 0.4119,
+  "y_test_mean_kwh": 0.9962,
+  "train_rows": 3285,
+  "test_rows": 822,
+  "daily_accuracy_pct": 88.3,
+  "peak_alert": {
+    "threshold_w": 1000,
+    "accuracy_pct": 80.7
+  },
+  "series_48h": [
+    {
+      "hour": 1,
+      "actual_kwh": 1.45,
+      "predicted_kwh": 1.776
+    },
+    {
+      "hour": 2,
+      "actual_kwh": 1.362,
+      "predicted_kwh": 1.392
+    },
+    {
+      "hour": 3,
+      "actual_kwh": 1.373,
+      "predicted_kwh": 1.242
+    },
+    {
+      "hour": 4,
+      "actual_kwh": 0.754,
+      "predicted_kwh": 1.343
+    },
+    {
+      "hour": 5,
+      "actual_kwh": 0.518,
+      "predicted_kwh": 0.62
+    },
+    {
+      "hour": 6,
+      "actual_kwh": 1.302,
+      "predicted_kwh": 0.879
+    },
+    {
+      "hour": 7,
+      "actual_kwh": 0.695,
+      "predicted_kwh": 1.316
+    },
+    {
+      "hour": 8,
+      "actual_kwh": 1.004,
+      "predicted_kwh": 0.881
+    },
+    {
+      "hour": 9,
+      "actual_kwh": 0.437,
+      "predicted_kwh": 1.044
+    },
+    {
+      "hour": 10,
+      "actual_kwh": 0.514,
+      "predicted_kwh": 0.976
+    },
+    {
+      "hour": 11,
+      "actual_kwh": 2.544,
+      "predicted_kwh": 1.572
+    },
+    {
+      "hour": 12,
+      "actual_kwh": 2.033,
+      "predicted_kwh": 2.524
+    },
+    {
+      "hour": 13,
+      "actual_kwh": 2.208,
+      "predicted_kwh": 2.422
+    },
+    {
+      "hour": 14,
+      "actual_kwh": 2.116,
+      "predicted_kwh": 1.863
+    },
+    {
+      "hour": 15,
+      "actual_kwh": 1.113,
+      "predicted_kwh": 1.411
+    },
+    {
+      "hour": 16,
+      "actual_kwh": 0.313,
+      "predicted_kwh": 0.659
+    },
+    {
+      "hour": 17,
+      "actual_kwh": 0.243,
+      "predicted_kwh": 0.367
+    },
+    {
+      "hour": 18,
+      "actual_kwh": 0.243,
+      "predicted_kwh": 0.32
+    },
+    {
+      "hour": 19,
+      "actual_kwh": 0.312,
+      "predicted_kwh": 0.323
+    },
+    {
+      "hour": 20,
+      "actual_kwh": 0.261,
+      "predicted_kwh": 0.321
+    },
+    {
+      "hour": 21,
+      "actual_kwh": 0.23,
+      "predicted_kwh": 0.371
+    },
+    {
+      "hour": 22,
+      "actual_kwh": 0.625,
+      "predicted_kwh": 0.87
+    },
+    {
+      "hour": 23,
+      "actual_kwh": 1.249,
+      "predicted_kwh": 1.768
+    },
+    {
+      "hour": 24,
+      "actual_kwh": 1.316,
+      "predicted_kwh": 1.528
+    },
+    {
+      "hour": 25,
+      "actual_kwh": 1.251,
+      "predicted_kwh": 1.091
+    },
+    {
+      "hour": 26,
+      "actual_kwh": 0.33,
+      "predicted_kwh": 1.024
+    },
+    {
+      "hour": 27,
+      "actual_kwh": 0.27,
+      "predicted_kwh": 0.384
+    },
+    {
+      "hour": 28,
+      "actual_kwh": 0.241,
+      "predicted_kwh": 0.312
+    },
+    {
+      "hour": 29,
+      "actual_kwh": 0.305,
+      "predicted_kwh": 0.338
+    },
+    {
+      "hour": 30,
+      "actual_kwh": 0.569,
+      "predicted_kwh": 0.391
+    },
+    {
+      "hour": 31,
+      "actual_kwh": 0.752,
+      "predicted_kwh": 0.906
+    },
+    {
+      "hour": 32,
+      "actual_kwh": 0.782,
+      "predicted_kwh": 0.891
+    },
+    {
+      "hour": 33,
+      "actual_kwh": 0.828,
+      "predicted_kwh": 0.766
+    },
+    {
+      "hour": 34,
+      "actual_kwh": 1.002,
+      "predicted_kwh": 1.313
+    },
+    {
+      "hour": 35,
+      "actual_kwh": 1.309,
+      "predicted_kwh": 1.714
+    },
+    {
+      "hour": 36,
+      "actual_kwh": 1.268,
+      "predicted_kwh": 1.886
+    },
+    {
+      "hour": 37,
+      "actual_kwh": 1.285,
+      "predicted_kwh": 1.761
+    },
+    {
+      "hour": 38,
+      "actual_kwh": 1.07,
+      "predicted_kwh": 1.201
+    },
+    {
+      "hour": 39,
+      "actual_kwh": 0.363,
+      "predicted_kwh": 0.703
+    },
+    {
+      "hour": 40,
+      "actual_kwh": 0.308,
+      "predicted_kwh": 0.33
+    },
+    {
+      "hour": 41,
+      "actual_kwh": 0.24,
+      "predicted_kwh": 0.26
+    },
+    {
+      "hour": 42,
+      "actual_kwh": 0.262,
+      "predicted_kwh": 0.243
+    },
+    {
+      "hour": 43,
+      "actual_kwh": 0.318,
+      "predicted_kwh": 0.288
+    },
+    {
+      "hour": 44,
+      "actual_kwh": 0.241,
+      "predicted_kwh": 0.31
+    },
+    {
+      "hour": 45,
+      "actual_kwh": 0.23,
+      "predicted_kwh": 0.27
+    },
+    {
+      "hour": 46,
+      "actual_kwh": 0.297,
+      "predicted_kwh": 0.72
+    },
+    {
+      "hour": 47,
+      "actual_kwh": 0.954,
+      "predicted_kwh": 0.868
+    },
+    {
+      "hour": 48,
+      "actual_kwh": 1.437,
+      "predicted_kwh": 1.17
+    }
+  ],
+  "baseline_comparison": {
+    "name": "Same hour yesterday (t - 24h)",
+    "matched_rows": 822,
+    "dropped_missing_lag_rows": 0,
+    "xgboost": {
+      "mae_kwh": 0.4119,
+      "rmse_kwh": 0.5968,
+      "daily_accuracy_pct": 88.3,
+      "peak_alert_accuracy_pct": 80.7
+    },
+    "naive": {
+      "mae_kwh": 0.6548,
+      "rmse_kwh": 0.9571,
+      "daily_accuracy_pct": 66.3,
+      "peak_alert_accuracy_pct": 65.5
+    },
+    "delta": {
+      "mae_improvement_pct": 37.1,
+      "rmse_improvement_pct": 37.6,
+      "daily_accuracy_delta_pts": 22.0,
+      "peak_accuracy_delta_pts": 15.2
+    }
+  },
+  "unusual_usage_alerts": {
+    "scope": "Held-out historical test split",
+    "rule": "actual_kwh - predicted_kwh > 2 \u00d7 RMSE",
+    "threshold_kwh": 1.1936,
+    "evaluated_rows": 822,
+    "alert_count": 26,
+    "alert_rate_pct": 3.16,
+    "top_alerts": [
+      {
+        "timestamp": "2007-05-08 12:00:00",
+        "actual_kwh": 4.719,
+        "predicted_kwh": 1.638,
+        "excess_kwh": 3.081,
+        "severity": "High"
+      },
+      {
+        "timestamp": "2007-05-05 14:00:00",
+        "actual_kwh": 3.235,
+        "predicted_kwh": 0.669,
+        "excess_kwh": 2.566,
+        "severity": "High"
+      },
+      {
+        "timestamp": "2007-05-27 14:00:00",
+        "actual_kwh": 3.857,
+        "predicted_kwh": 1.354,
+        "excess_kwh": 2.503,
+        "severity": "High"
+      },
+      {
+        "timestamp": "2007-05-07 08:00:00",
+        "actual_kwh": 3.401,
+        "predicted_kwh": 1.399,
+        "excess_kwh": 2.003,
+        "severity": "High"
+      },
+      {
+        "timestamp": "2007-05-17 11:00:00",
+        "actual_kwh": 2.256,
+        "predicted_kwh": 0.438,
+        "excess_kwh": 1.818,
+        "severity": "High"
+      }
+    ]
+  }
+}

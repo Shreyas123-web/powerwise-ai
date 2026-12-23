@@ -6,7 +6,7 @@ export default function ModelPage({ metrics, dynamicAlerts }) {
 
   return (
     <div className="page-stack">
-      <section className="main-grid">
+      <section className="kpi-grid">
         {/* XGBoost Forecast Error Card */}
         <div className="card">
           <div className="kpi-header">
@@ -18,23 +18,8 @@ export default function ModelPage({ metrics, dynamicAlerts }) {
           </div>
           <div className="kpi-sub">
             MAE: {metrics?.mae_kwh !== undefined ? `${metrics.mae_kwh} kWh` : '—'} · Test rows:{' '}
-            {metrics?.test_rows ?? '—'} (lower error is better)
+            {metrics?.test_rows ?? '—'}
           </div>
-        </div>
-
-        {/* Model Summary Card */}
-        <div className="card">
-          <h2 className="section-title">Model Summary</h2>
-          <p className="section-desc">
-            <code>XGBRegressor</code> · 180 sequential shallow trees · <code>max_depth=4</code> ·
-            chronological 80/20 split · 6 inputs: <code>hour</code>, <code>dayofweek</code>,{' '}
-            <code>is_weekend</code>, <code>temperature_c</code>, <code>lag_1h_kwh</code>,{' '}
-            <code>lag_24h_kwh</code>.
-          </p>
-          <p className="section-desc" style={{ marginBottom: 0 }}>
-            <strong>Model grading</strong> evaluates unseen past test rows ({metrics?.test_rows ?? '—'}{' '}
-            rows), whereas <strong>next-day forecasting</strong> runs a 24-hour recursive loop.
-          </p>
         </div>
       </section>
 
