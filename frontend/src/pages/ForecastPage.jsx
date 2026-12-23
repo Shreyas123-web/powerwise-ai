@@ -1,4 +1,5 @@
 import { AlertTriangle, IndianRupee, Layers, Zap } from 'lucide-react'
+import ActionSimulatorPanel from '../components/ActionSimulatorPanel'
 
 const SLAB_BANDS = [
   { start: 0, end: 7, label: 'Off-Peak ₹7.40', bg: 'rgba(5, 150, 105, 0.06)' },
@@ -11,6 +12,7 @@ const SLAB_BANDS = [
 
 export default function ForecastPage({
   summary,
+  sanctionedLoadKw,
   peakThresholdW,
   setPeakThresholdW,
   dynamicAlerts,
@@ -308,6 +310,15 @@ export default function ForecastPage({
           </div>
         </div>
       </section>
+
+      <ActionSimulatorPanel
+        forecasts={dynamicAlerts}
+        summary={summary}
+        sanctionedLoadKw={sanctionedLoadKw}
+        peakThresholdW={peakThresholdW}
+        dynamicAlertCount={dynamicAlertCount}
+        dynamicSavingsTotal={dynamicSavingsTotal}
+      />
     </div>
   )
 }

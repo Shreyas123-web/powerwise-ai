@@ -194,6 +194,7 @@ export default function App() {
         {activePage === 'forecast' && (
           <ForecastPage
             summary={summary}
+            sanctionedLoadKw={dashboard?.sanctioned_load_kw}
             peakThresholdW={peakThresholdW}
             setPeakThresholdW={setPeakThresholdW}
             dynamicAlerts={dynamicAlerts}
