@@ -1,0 +1,6 @@
+{
+  "rmse_kwh": 0.5968,
+  "mae_kwh": 0.4119,
+  "train_rows": 3285,
+  "test_rows": 822
+}

@@ -1,0 +1,9 @@
+scikit-learn==1.9.1
+numpy
+pandas
+joblib==1.6.0
+fastapi
+uvicorn
+# Uncomment ONE after checking python3 --version on the Jetson Orin Nano:
+# Python 3.10.x (JetPack 6.2.x / Ubuntu 22.04): xgboost-cpu==2.1.2
+# Python 3.12.x (JetPack 7.2.x / Ubuntu 24.04): xgboost-cpu==3.4.1

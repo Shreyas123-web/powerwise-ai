@@ -1,0 +1,11 @@
+=== VERIFICATION SUMMARY ===
+metrics.json -> RMSE: 0.5968 | MAE: 0.4119 | rows: 3285/822
+Reproduced   -> RMSE: 0.5968 | MAE: 0.4119 | rows: 3285/822
+R2: 0.4504 | Hourly WAPE: 41.3% (1-WAPE: 58.7%) | Within +-0.5 kWh: 70.3%
+Baseline lag_24h -> RMSE: 0.9571 | MAE: 0.6548 (XGBoost lower by 37.6% RMSE, 37.1% MAE)
+Daily (33 full days) -> WAPE: 9.8% | Daily Accuracy: 90.2%
+Peak alerts (205 hrs) -> Acc: 80.0% | Prec: 80.3% | Rec: 96.7% | F1: 87.8% (TP=147, TN=17, FP=36, FN=5)
+Scaler fitted with feature names: False | sklearn_ver_in_pkl: unknown
+
+=== 24-HOUR RECURSIVE LOOP LATENCY (50 runs) ===
+Median: 53.51 ms | Min: 34.65 ms | Max: 345.70 ms
